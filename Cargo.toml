@@ -1,0 +1,16 @@
+[package]
+name = "money-rs"
+version = "0.1.0"
+edition = "2021"
+description = "Exact decimal money arithmetic with currency-aware rounding and lossless allocation."
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+repository = ""
+keywords = ["money", "decimal", "currency", "rounding", "allocation"]
+categories = ["finance", "mathematics"]
+
+[dependencies]
+
+[lib]
+name = "money_rs"
+path = "src/lib.rs"
