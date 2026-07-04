@@ -1,0 +1,28 @@
+# money-rs
+
+> Exact decimal money arithmetic in Rust with currency-aware rounding and
+> lossless allocation. Amounts are stored as a signed integer count of minor
+> units (cents), so floating-point drift cannot happen. Rounding is explicit
+> (banker's rounding by default); splitting uses the largest-remainder method so
+> parts always sum back to the original to the last minor unit.
+
+Build: `cargo build`. Test: `cargo test`.
+
+## Rust API
+
+- `Money::from_minor(minor_units, currency)`, `Money::from_major_minor(major, minor, currency)`
+- `add`, `sub`, `mul_int(i64)`, `mul_round(rate: f64, Rounding)`
+- `allocate(&[i64])`, `allocate_evenly(n)` : parts sum exactly to the original
+- `Currency::{USD, EUR, GBP, JPY, BHD}` or `Currency::new(code, symbol, exponent)`
+- `Rounding::{HalfEven, HalfUp, Floor, Ceil, Truncate}` (default HalfEven)
+
+## Agent access via maxed-mcp
+
+The semantics are exposed as two MCP tools that mirror this crate exactly:
+- `money_allocate(minor_units, currency, ratios?|parts?, exponent?)`
+- `money_apply_rate(minor_units, currency, rate, rounding?, exponent?)`
+
+## Agent notes
+
+- Deterministic; no floating-point drift; allocation ties break to the lower index.
+- See AGENT.md for the tool mapping and Rust examples.

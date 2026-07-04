@@ -73,6 +73,14 @@ assert_eq!(share[1].to_string(), "$7.00");
 cargo test
 ```
 
+## Agent interface
+
+For AI agents and automation: these semantics are exposed as the
+`money_allocate` and `money_apply_rate` tools in
+[maxed-mcp](https://github.com/maxed-oss/maxed-mcp), which mirror this crate
+exactly (integer minor units, largest-remainder allocation, banker's rounding).
+See [AGENT.md](AGENT.md) and [llms.txt](llms.txt) for the tool mapping.
+
 ## License
 
 Licensed under either of MIT or Apache-2.0 at your option.
